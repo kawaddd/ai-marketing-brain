@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "brief.schema.json",
+  "title": "MarketingBrief",
+  "description": "マーケティングブリーフの出力スキーマ（flat構造）",
+  "type": "object",
+  "required": ["target", "appeal_axis", "kpi", "measures", "rationale", "next_actions"],
+  "properties": {
+    "target": {
+      "type": "string",
+      "minLength": 20,
+      "description": "ターゲット層の説明（属性・心理・状況を含む）"
+    },
+    "appeal_axis": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 5 },
+      "description": "訴求軸のリスト"
+    },
+    "kpi": {
+      "type": "string",
+      "minLength": 10,
+      "description": "重視するKPIと目標値（例: CVR 1.4%→2.5%、CPA 5800円→4000円）"
+    },
+    "measures": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 15 },
+      "description": "施策のリスト（チャネル・内容・期待効果を含む）"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 40,
+      "description": "事業データ・ペルソナ・KPIに基づいた根拠"
+    },
+    "next_actions": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 10 },
+      "description": "即実行可能な具体的アクション"
+    }
+  },
+  "additionalProperties": false
+}

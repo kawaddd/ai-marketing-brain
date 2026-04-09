@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sns.schema.json",
+  "title": "SNSPost",
+  "description": "SNS投稿案の出力スキーマ",
+  "type": "object",
+  "required": ["platform", "hook", "body", "cta", "hashtags", "avoided_expressions", "compliance_check", "rationale"],
+  "properties": {
+    "output_type": {
+      "type": "string",
+      "description": "省略可（GenerateResultのoutput_typeで管理）"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["Instagram", "X", "TikTok", "LINE"],
+      "description": "必ずこの4値のいずれかを使うこと"
+    },
+    "hook": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 120,
+      "description": "フック文（1〜2文）"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 80,
+      "maxLength": 600,
+      "description": "本文（承認済み語彙のみで構成）"
+    },
+    "cta": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 100,
+      "description": "CTA文"
+    },
+    "hashtags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "description": "# 付きのハッシュタグ（例: #育毛剤）"
+      },
+      "description": "ハッシュタグ一覧"
+    },
+    "avoided_expressions": {
+      "type": "array",
+      "minItems": 0,
+      "items": { "type": "string" },
+      "description": "使用を控えた表現のリスト（空配列も可）"
+    },
+    "compliance_check": {
+      "type": "object",
+      "required": ["passed", "warnings"],
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "type": "boolean",
+          "description": "薬機法チェック合否（必ずtrueで生成すること）"
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "警告がなければ空配列 []"
+        }
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 20,
+      "description": "採用した語彙・戦略の根拠"
+    }
+  },
+  "additionalProperties": false
+}

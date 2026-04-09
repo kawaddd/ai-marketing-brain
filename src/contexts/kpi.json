@@ -1,0 +1,56 @@
+{
+  "channel": "D2C EC",
+  "reporting_period": "monthly",
+  "primary_kpis": {
+    "CPA": {
+      "label": "顧客獲得単価",
+      "target": 4000,
+      "unit": "円",
+      "current": 5800,
+      "direction": "lower_is_better"
+    },
+    "CVR": {
+      "label": "コンバージョン率",
+      "target": 2.5,
+      "unit": "%",
+      "current": 1.4,
+      "direction": "higher_is_better"
+    },
+    "ROAS": {
+      "label": "広告費用対効果",
+      "target": 300,
+      "unit": "%",
+      "current": 210,
+      "direction": "higher_is_better"
+    },
+    "LTV": {
+      "label": "顧客生涯価値",
+      "target": 22000,
+      "unit": "円",
+      "current": 14000,
+      "direction": "higher_is_better"
+    },
+    "subscription_rate": {
+      "label": "定期購入転換率",
+      "target": 40,
+      "unit": "%",
+      "current": 25,
+      "direction": "higher_is_better"
+    }
+  },
+  "secondary_kpis": {
+    "CTR": {
+      "label": "クリック率",
+      "target": 1.5,
+      "unit": "%",
+      "direction": "higher_is_better"
+    },
+    "bounce_rate": {
+      "label": "直帰率",
+      "target": 55,
+      "unit": "%",
+      "direction": "lower_is_better"
+    }
+  },
+  "focus_note": "現在はCPA削減とCVR改善が最優先。定期購入転換率を上げることでLTV向上を狙う。"
+}
