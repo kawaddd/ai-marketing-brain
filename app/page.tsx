@@ -96,6 +96,12 @@ const COMPLIANCE_RULES = [
   { label: '過度な期待喚起', severity: 'medium', example: '「劇的に」「みるみる」「即効」' },
 ]
 
+const PLACEHOLDER_EXAMPLES: Record<OutputType, string> = {
+  brief: '例: 定期購入転換を高めるマーケティングブリーフを作ってください。ターゲットは40代男性・育毛剤初心者。CPA 4000円・CVR 2.5%を目指す。',
+  sns: '例: 定期購入転換を高めたいInstagram投稿案を作ってください。ターゲットは40代男性・育毛剤初心者。CVR 2.5%を目指す。',
+  faq: '例: 薬用スカルプエッセンスのよくある質問ページ用FAQを作ってください。ターゲットは40代男性・育毛剤初心者。SEO対策用JSON-LD形式で。',
+}
+
 const EVAL_CRITERIA_LABELS: Record<string, string> = {
   schema_valid: 'Schema準拠',
   required_fields_valid: '必須フィールド充足',
@@ -263,7 +269,7 @@ export default function Home() {
               <SectionTitle>リクエスト入力</SectionTitle>
               <textarea
                 className="flex-1 min-h-40 w-full border border-gray-300 rounded-md p-3 text-sm text-gray-800 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                placeholder={`例: 定期購入転換を高めたいInstagram投稿案を作ってください。ターゲットは40代男性・育毛剤初心者。CVR 2.5%を目指す。`}
+                placeholder={PLACEHOLDER_EXAMPLES[outputType]}
                 value={userRequest}
                 onChange={e => setUserRequest(e.target.value)}
                 disabled={isLoading}
